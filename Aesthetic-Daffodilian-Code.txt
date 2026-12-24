@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aesthetic Daffodilian — Campus Store</title>
+
+<style>
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  color:#301629;
+  font:16px Arial,sans-serif;
+}
+a,button {
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+}
+button,input,textarea,select {
+  font:inherit;
+}
+button {
+  background:none;
+  border:none;
+  padding:0;
+  font-weight:600;
+}
+button:disabled {
+  opacity:.48;
+  cursor:default;
+}
+svg {
+  width:22px;
+  height:22px;
+  vertical-align:middle;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.wrap {
+  width:90%;
+  max-width:1360px;
+  margin:auto;
+}
+header,.row,nav,.actions,.step {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+header,.between {
+  justify-content:space-between;
+}
+header {
+  height:84px;
+}
+.logo {
+  width:150px;
+  height:65px;
+  overflow:hidden;
+  display:block;
+}
+.logo img {
+  width:118%;
+  margin:-37% 0 0 -9%;
+  mix-blend-mode:multiply;
+}
+nav {
+  gap:36px;
+  font-weight:bold;
+  font-size:15px;
+}
+nav a:hover,.active,.link {
+  color:#ab2d46;
+}
+.track,.outline {
+  padding:12px 18px;
+  border:1px solid #e0c8c5;
+  border-radius:40px;
+  font-size:14px;
+}
+.track svg {
+  margin-right:6px;
+}
+.hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:white;
+  background:linear-gradient(115deg,#230e26,#65203e 56%,#9d3854);
+  height:clamp(430px,37vw,620px);
+}
+.hero>img {
+  position:absolute;
+  right:0;
+  top:0;
+  width:61%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 22%;
+  mask-image:linear-gradient(90deg,transparent,#000 24%);
+  z-index:-1;
+}
+.hero.alt>img {
+  object-fit:contain;
+  background:#f8f2ef;
+  mask-image:linear-gradient(90deg,transparent,black 35%);
+}
+.hero .wrap {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  justify-content:center;
+  padding:0 0 24px 2%;
+}
+.tag {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-transform:uppercase;
+  font-size:13px;
+  letter-spacing:2.3px;
+  font-weight:bold;
+}
+.tag:before {
+  content:'';
+  width:35px;
+  height:3px;
+  background:#ff9980;
+}
+h1,h2,h3,p {
+  margin:0;
+}
+h1 {
+  font:italic 1000 clamp(60px,6.15vw,116px)/.93 Arial,sans-serif;
+  letter-spacing:-.035em;
+  margin:20px 0 28px;
+  max-width:49%;
+  overflow-wrap:anywhere;
+  text-transform:uppercase;
+  -webkit-text-stroke:.018em;
+}
+h1 span {
+  color:#ff9980;
+  display:block;
+}
+.cta,.primary {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  padding:16px 25px;
+  background:#ff9980;
+  color:#260f20;
+  border-radius:30px;
+  font-weight:bold;
+  transition:.2s;
+}
+.cta:hover,.primary:hover {
+  transform:translateY(-2px);
+}
+.primary {
+  background:#b52846;
+  color:white;
+}
+.slider {
+  position:absolute;
+  bottom:24px;
+  right:5%;
+  display:flex;
+  gap:10px;
+}
+.circle,.fav {
+  border:1px solid #ffffff9c;
+  border-radius:50%;
+  height:44px;
+  width:44px;
+  background:#2e112742;
+  color:white;
+}
+.dots {
+  display:flex;
+  gap:7px;
+  position:absolute;
+  bottom:26px;
+}
+.dots button {
+  height:6px;
+  width:9px;
+  background:#ffffff71;
+  border-radius:9px;
+}
+.dots .on {
+  background:#ff9980;
+  width:35px;
+}
+section {
+  padding:48px 0 6px;
+}
+.heading {
+  margin-bottom:24px;
+}
+h2 {
+  font-size:clamp(30px,3vw,48px);
+  letter-spacing:-.055em;
+}
+h2:before {
+  content:'';
+  display:inline-block;
+  background:#ec594f;
+  width:7px;
+  height:.75em;
+  transform:skew(-14deg);
+  margin-right:14px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.tile {
+  position:relative;
+  min-width:0;
+}
+.pic {
+  border-radius:18px;
+  background:#faf0ed;
+  overflow:hidden;
+  aspect-ratio:1;
+  display:block;
+}
+.pic img,.big {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+  display:block;
+}
+.tile:hover img {
+  transform:scale(1.05);
+}
+.fav {
+  width:36px;
+  height:36px;
+  border:0;
+  background:white;
+  color:#38152b;
+  position:absolute;
+  right:12px;
+  top:12px;
+}
+.fav svg {
+  width:19px;
+}
+.liked svg {
+  fill:#cb3653;
+  color:#cb3653;
+}
+.tile strong {
+  display:block;
+  margin:15px 0 6px;
+  font-size:18px;
+  overflow-wrap:anywhere;
+}
+.price {
+  color:#a02540;
+  font-weight:bold;
+}
+.tile small {
+  position:absolute;
+  top:14px;
+  left:10px;
+  background:white;
+  padding:6px;
+  border-radius:6px;
+}
+footer {
+  padding:40px 0;
+  margin-top:60px;
+  background:#f9e9e2;
+  font-size:14px;
+}
+dialog {
+  width:min(560px,96%);
+  max-height:92dvh;
+  border:0;
+  padding:26px;
+  border-radius:22px;
+  color:inherit;
+}
+dialog::backdrop {
+  background:#240e2099;
+  backdrop-filter:blur(4px);
+}
+dialog.wide {
+  width:min(1050px,96%);
+}
+body:has(dialog[open]) {
+  overflow:hidden;
+}
+.cols {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.stack,form,label {
+  grid-template-columns:minmax(0,1fr);
+  display:grid;
+  gap:14px;
+  min-width:0;
+  align-content:start;
+}
+label {
+  font-size:14px;
+  font-weight:bold;
+  gap:7px;
+}
+input,textarea,select {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border:1px solid #e2ccc6;
+  border-radius:10px;
+  background:white;
+  color:inherit;
+  font-size:16px;
+  font-weight:400;
+}
+textarea {
+  min-height:86px;
+}
+input[type=checkbox],input[type=radio] {
+  width:auto;
+  accent-color:blue;
+}
+p,details,pre {
+  line-height:1.55;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+pre {
+  font:inherit;
+}
+.muted {
+  color:#6f535e;
+  font-size:14px;
+}
+.thumb {
+  width:60px;
+  height:60px;
+  object-fit:cover;
+  border-radius:9px;
+}
+.sizes,.tabs {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.sizes label {
+  display:block;
+  cursor:pointer;
+  border:1px solid #e2ccc8;
+  padding:11px;
+  border-radius:9px;
+}
+.sizes label:has(:checked),.selected {
+  background:#441836;
+  color:white;
+}
+.sizes input {
+  position:absolute;
+  opacity:0;
+}
+.sizes label:focus-within {
+  outline:2px solid #e86855;
+}
+.panel {
+  border:1px solid #eedbd6;
+  padding:16px;
+  border-radius:14px;
+  overflow-wrap:anywhere;
+}
+.error {
+  background:#a41536;
+  color:white;
+  border-radius:10px;
+  padding:12px;
+  position:fixed;
+  bottom:14px;
+  left:5%;
+  max-width:90%;
+  z-index:20;
+}
+.error:empty {
+  display:none;
+}
+.flow {
+  overflow:auto;
+}
+table {
+  border-collapse:collapse;
+  white-space:nowrap;
+  font-size:14px;
+}
+td,th {
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid #ecdbd6;
+}
+th {
+  background:#fdebe5;
+}
+.menu {
+  display:none;
+}
+summary {
+  cursor:pointer;
+}
+#main {
+  min-height:70vh;
+}
+dialog,.hero>img {
+  animation:fade .35s;
+}
+@keyframes fade {
+  from {
+    opacity:.35;
+  }
+}
+@media(max-width:930px) {
+  nav {
+    gap:14px;
+  }
+  .actions {
+    gap:12px;
+  }
+  .grid {
+    gap:14px;
+  }
+  .hero>img {
+    width:62%;
+  }
+  .logo {
+    width:122px;
+    height:54px;
+  }
+}
+@media(max-width:780px) {
+  header {
+    height:70px;
+    gap:10px;
+  }
+  .menu {
+    display:block;
+  }
+  nav {
+    display:none;
+  }
+  nav.open {
+    display:grid;
+    position:absolute;
+    top:69px;
+    left:0;
+    background:white;
+    width:100%;
+    z-index:4;
+    padding:22px;
+  }
+  .actions {
+    margin-left:auto;
+    gap:14px;
+  }
+  .track {
+    padding:0;
+    border:0;
+    font-size:0;
+  }
+  .track svg {
+    margin:0;
+  }
+  .hero {
+    height:510px;
+  }
+  .hero>img,.hero.alt>img {
+    width:100%;
+    height:74%;
+    mask-image:linear-gradient(black 57%,transparent);
+    object-position:top;
+  }
+  .hero.alt>img {
+    height:62%;
+  }
+  .hero .wrap {
+    justify-content:flex-end;
+    padding:0 0 46px;
+  }
+  .tag {
+    font-size:11px;
+  }
+  h1 {
+    font-size:clamp(46px,12vw,70px);
+    margin:13px 0 17px;
+    max-width:98%;
+    text-shadow:0 2px 25px #21051888;
+  }
+  .slider {
+    bottom:47px;
+  }
+  .dots {
+    bottom:18px;
+  }
+  .cta {
+    padding:13px 19px;
+  }
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .cols {
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+  section {
+    padding-top:30px;
+  }
+  .tile strong {
+    font-size:16px;
+  }
+  .heading {
+    margin-bottom:17px;
+  }
+  .outline {
+    padding:10px 13px;
+  }
+  .pic {
+    border-radius:13px;
+  }
+  .fav {
+    right:7px;
+    top:7px;
+    width:32px;
+    height:32px;
+  }
+  dialog {
+    padding:17px;
+  }
+  .row {
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  dialog .pic {
+    aspect-ratio:auto;
+  }
+  .big {
+    max-height:42vh;
+    object-fit:contain;
+    background:#fdf5f1;
+  }
+  footer .row {
+    flex-direction:column;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+body {
+  background:#fffaf6;
+}
+header {
+  background:white;
+  box-shadow:0 0 0 100vmax white;
+  clip-path:inset(0 -100vmax);
+}
+.hero:not(.alt)::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent 25%,#50152c69 46%,#6420471c 82%);
+}
+.hero:not(.alt)>img {
+  mask-image:linear-gradient(90deg,transparent,#000 34%);
+}
+.hero .cta {
+  background:#ff967c;
+}
+.hero .cta:hover {
+  background:#ffb29a;
+}
+.hero h1 span {
+  color:#ffa78c;
+}
+.track {
+  background:#401630;
+  color:#fff;
+  border-color:#401630;
+}
+.outline:hover {
+  background:#ffe4da;
+  color:#55152c;
+}
+.pic {
+  border:1px solid #f0e2db;
+}
+.tile:hover .pic {
+  border-color:#f39a84;
+}
+.panel {
+  background:#fff;
+}
+.sizes input,input[type=radio],input[type=checkbox] {
+  accent-color:#b52846;
+}
+@media(max-width:780px) {
+  header {
+    clip-path:none;
+    box-shadow:none;
+    background:transparent;
+  }
+  .track {
+    background:transparent;
+    color:inherit;
+  }
+  .hero:not(.alt)>img {
+    mask-image:linear-gradient(black 46%,transparent 96%);
+  }
+  .hero:not(.alt)::after {
+    background:linear-gradient(transparent 30%,#320b2455 55%,transparent 85%);
+  }
+}
+</style>
+</head>
+<body id="top">
+<div style="background:#301629;color:white;font-size:14px;text-align:center;padding:9px">Offline preview · <a style="color:#ffa78c" href="https://aesthetic-daffodilian.nextgen-inno-1066.chatgpt.site/" target="_blank" rel="noopener">Open online store ↗</a>
+</div>
+<header class="wrap">
+</header>
+<main id="main">
+</main>
+<footer>
+<div class="wrap row between">© Aesthetic Daffodilian<a href="https://aesthetic-daffodilian.nextgen-inno-1066.chatgpt.site/admin">Owner login</a>
+</div>
+</footer>
+<dialog>
+</dialog>
+<div id="notice" role="alert">
+</div>
+<script>
+
+// Product, banner and logo files
+const photos = {
+  "/a/0": "images/0.webp",
+  "/a/1": "images/1.webp",
+  "/a/2": "images/2.webp",
+  "/a/3": "images/3.webp",
+  "/a/4": "images/4.webp",
+  "/a/5": "images/5.webp",
+  "/a/6": "images/6.webp",
+  "/a/7": "images/7.webp",
+  "/a/hero": "images/hero.webp",
+  "/a/logo": "images/logo.webp"
+};
+
+
+
+const $=s=>document.querySelector(s),dlg=$('dialog'),main=$('main'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),money=x=>'৳'+x.toLocaleString('en-US'),icons={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',heart:'M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z',truck:'M2 17V5h13v12H8m7-9h4l3 5v4h-2M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M20 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',arrow:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',menu:'M2 6h20M2 12h20M2 18h20',close:'M5 5l14 14M19 5 5 19'},icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`
+let c,rev,session,slide=0,favs=[],orders=[],tick,errTimer
+const get=id=>c.products.find(p=>p.id===id),opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join(''),field=(label,k,v='',attr='required')=>`<label>${label}<input name="${k}" value="${esc(v)}" ${attr}></label>`,ph='required type="tel" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX"',btn=(s,fn,cl='outline')=>`<button type="button" class="${cl}" onclick="${fn}">${s}</button>`
+
+function error(e){let n=$('#notice');(dlg.open?dlg:document.body).append(n);n.className='error';n.textContent=e.message||e;clearTimeout(errTimer);errTimer=setTimeout(()=>n.textContent='',5200)}
+window.onunhandledrejection=e=>error(e.reason)
+
+function modal(title,content,wide=false){document.body.append($('#notice'));dlg.className=wide?'wide':'';dlg.innerHTML=`<div class="row between heading"><h3>${esc(title)}</h3><button aria-label="Close" onclick="dlg.close()">${icon('close')}</button></div>${content}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+
+function cards(a){return a.map(p=>`<article class="tile"><a href="#item-${p.id}" onclick="openItem('${p.id}');return false"><div class="pic"><img src="${p.photos[0]}" alt="${esc(p.name)}"></div>${p.stock?'':'<small>Sold out</small>'}<strong>${esc(p.name)}</strong><span class="price">${money(p.price)}</span></a><button aria-label="Save product" class="fav ${favs.includes(p.id)?'liked':''}" data-id="${p.id}" onclick="favorite(this)">${icon('heart')}</button></article>`).join('')||'<p>No products here yet.</p>'}
+
+function favorite(el){let id=el.dataset.id;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];document.querySelectorAll('[data-id="'+id+'"]').forEach(x=>x.classList.toggle('liked',favs.includes(id)));if($('#saved'))saved()}
+
+function saved(){modal('Saved items','<div id="saved" class="grid">'+cards(c.products.filter(p=>favs.includes(p.id)))+'</div>',true)}
+
+function browse(i=-1){modal(i<0?'Search products':c.cats[i],`<input type="search" placeholder="Search by name or type" aria-label="Search" oninput="findItems(this.value,${i})"><br><br><div class="grid" id="results"></div>`,true);findItems('',i);if(i<0)$('#results').previousElementSibling.previousElementSibling.previousElementSibling.focus()}
+
+function findItems(s,i){$('#results').innerHTML=cards(c.products.filter(p=>(i<0||p.cat===c.cats[i])&&[p.name,p.type,p.cat].join(' ').toLowerCase().includes(s.toLowerCase())))}
+
+function banner(n){
+ if(!c.slides.length)return
+ slide=(n+c.slides.length)%c.slides.length;let b=c.slides[slide],w=b.title.split(' '),last=w.pop()
+ $('#hero').innerHTML=`<div class="hero ${b.photo===photos['/a/4']?'alt':''}"><img src="${b.photo}" alt="${esc(get(b.pid).name)}"><div class="wrap"><div class="tag">Campus collection</div><h1 style="${b.title.length>19?'font-size:clamp(28px,4vw,58px)':''}">${esc(w.join(' '))}<span>${esc(last)}</span></h1><button class="cta" onclick="openItem('${b.pid}')">Order Now ${icon('arrow')}</button><div class="dots">${c.slides.map((_,i)=>`<button aria-label="Slide ${i+1}" class="${slide===i?'on':''}" onclick="banner(${i})"></button>`).join('')}</div></div>${c.slides.length>1?`<div class="slider"><button aria-label="Previous" class="circle" onclick="banner(slide-1)">${icon('left')}</button><button aria-label="Next" class="circle" onclick="banner(slide+1)">${icon('arrow')}</button></div>`:''}</div>`
+ clearTimeout(tick);if(c.slides.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)tick=setTimeout(()=>{if(!dlg.open)banner(slide+1);else banner(slide)},10000)
+}
+
+async function init(){
+ c={"cats":["Jerseys","Hoodies"],"types":["Jersey","Hoodie"],"bKash":[],"Nagad":[],"products":[{"id":"0","name":"Midnight Surge","cat":"Jerseys","type":"Jersey","price":650,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/0","/a/hero"],"desc":"Short sleeves with a bold campus print. Add your own name and number on the back.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"1","name":"Arctic Wave","cat":"Jerseys","type":"Jersey","price":650,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/1"],"desc":"Short sleeves with a bold campus print. Add your own name and number on the back.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"2","name":"Black Gold","cat":"Jerseys","type":"Jersey","price":650,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/2"],"desc":"Short sleeves with a bold campus print. Add your own name and number on the back.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"3","name":"Crimson Rush","cat":"Jerseys","type":"Jersey","price":650,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/3"],"desc":"Short sleeves with a bold campus print. Add your own name and number on the back.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"4","name":"Varsity Navy","cat":"Hoodies","type":"Hoodie","price":1250,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/4"],"desc":"A relaxed campus hoodie with a front pocket. Add a name and number to make it yours.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"5","name":"Sandstone","cat":"Hoodies","type":"Hoodie","price":1250,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/5"],"desc":"A relaxed campus hoodie with a front pocket. Add a name and number to make it yours.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"6","name":"Evergreen","cat":"Hoodies","type":"Hoodie","price":1250,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/6"],"desc":"A relaxed campus hoodie with a front pocket. Add a name and number to make it yours.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"},{"id":"7","name":"After Hours","cat":"Hoodies","type":"Hoodie","price":1250,"stock":true,"sizes":["S","M","L","XL","XXL","3XL"],"photos":["/a/7"],"desc":"A relaxed campus hoodie with a front pocket. Add a name and number to make it yours.","chart":"S  36 / 26\nM  38 / 27\nL  40 / 28\nXL  42 / 29\nXXL  44 / 30\n3XL  46 / 31"}],"slides":[{"title":"Wear Your Pride.","pid":"0","photo":"/a/hero"},{"title":"Campus Comfort.","pid":"4","photo":"/a/4"}]};for(const p of c.products)p.photos=p.photos.map(x=>photos[x]);for(const b of c.slides)b.photo=photos[b.photo]
+ $('header').innerHTML=`<button aria-label="Menu" class="menu" onclick="$('nav').classList.toggle('open')">${icon('menu')}</button><a class="logo" href="#top"><img alt="Aesthetic Daffodilian" src="${photos['/a/logo']}"></a><nav onclick="this.classList.remove('open')"><a href="#top" class="active">Home</a>${c.cats.slice(0,3).map((x,i)=>`<a href="#cat${i}">${esc(x)}</a>`).join('')}</nav><div class="actions"><button aria-label="Search" onclick="browse()">${icon('search')}</button><button aria-label="Saved" onclick="saved()">${icon('heart')}</button><button aria-label="Track order" class="track" onclick="track()">${icon('truck')}Track Order</button></div>`
+ main.innerHTML='<div id="hero"></div><div class="wrap">'+c.cats.map((x,i)=>{let a=c.products.filter(p=>p.cat===x);return `<section id="cat${i}"><div class="row between heading"><h2>${esc(x)}</h2>${btn('View all ↗','browse('+i+')')}</div><div class="grid">${cards(a.slice(0,4))}</div></section>`}).join('')+'</div>';banner(0)
+ if(location.hash.startsWith('#item-')&&get(location.hash.slice(6)))openItem(location.hash.slice(6))
+ if(/^#cat\d+$/.test(location.hash))$(location.hash)?.scrollIntoView()
+}
+
+function openItem(id,v={}){
+ let p=get(id);
+ modal(p.name,`<div class="cols"><div><div class="pic"><img class="big" alt="${esc(p.name)}" src="${p.photos[0]}"></div><br><div class="tabs">${p.photos.map(x=>`<button onclick="$('.big').src=this.firstChild.src"><img class="thumb" alt="View photo" src="${x}"></button>`).join('')}</div></div>
+ <form id="item"><h2>${money(p.price)}</h2><p>${esc(p.desc)}</p><details><summary>Size chart · Chest / Length (inches)</summary><pre>${esc(p.chart)}</pre></details>
+ <b>Choose size</b><div class="sizes">${p.sizes.map(s=>`<label><input required type="radio" name="size" value="${s}" ${v.size===s?'checked':''}>${s}</label>`).join('')}</div>
+ ${field('Quantity','qty',v.qty||1,'required type="number" min="1" max="100"')}<b>Back print · Optional</b>
+ ${field('Name (up to 16 characters)','back',v.back,'maxlength="16"')+field('Number (up to 3 digits)','num',v.num,'inputmode="numeric" maxlength="3" pattern="[0-9]{0,3}"')}
+ <div class="panel">Preview total <strong id="subtotal"></strong></div><p class="muted">This is a sample. Choose your size and print again in the online store to order.</p><a class="primary" href="https://aesthetic-daffodilian.nextgen-inno-1066.chatgpt.site/#item-${id}" target="_blank" rel="noopener">Open online store ↗</a></form></div>`,true)
+ const qty=$('#item').elements.qty
+ qty.oninput=()=>$('#subtotal').textContent=money(p.price*(+qty.value||0));qty.oninput()
+ $('#item').onsubmit=e=>e.preventDefault()
+}
+
+function track(){modal('Track Order','<div class="stack"><p>Open the store and select Track Order. Enter your order ID and phone number there.</p><a class="primary" href="https://aesthetic-daffodilian.nextgen-inno-1066.chatgpt.site/" target="_blank" rel="noopener">Open online store ↗</a></div>')}
+init()
+
+</script>
+</body>
+</html>
